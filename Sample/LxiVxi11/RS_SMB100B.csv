@@ -1,0 +1,57 @@
+; ==============================================================================
+; Term Macro Script (LxiVxi11)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Rohde & Schwarz SMB100B RF 信号発生器
+; 準拠マニュアル: SMB100B User Manual (https://www.rohde-schwarz.com/)
+; ==============================================================================
+TITLE, "LxiVxi11 - R&S SMB100B RF信号発生器"
+
+COMMAND, "VXI_SMB100B_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "SUBADDR", List, "サブアドレス", "inst0", "inst1"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;OUTP:STAT OFF", "*RST;*CLS;OUTP:STAT OFF"
+,SEQUENCE, 10, LxiVxi11_Open, "$IP$", "$SUBADDR$", 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiVxi11_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+COMMAND, "VXI_SMB100B_READ_FREQ", "RESULT_DATA"
+,PARAM, "QUERY_ITEM", List, "取得項目", "FREQ", "POW"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Param_Set, "VXI_SMB100B_READ_FREQ", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Judge, EQU, "$QUERY_ITEM$", "FREQ", #QUERY_POW#
+,SEQUENCE, 40, LxiVxi11_Query, "SOUR:FREQ:CW?", "RAW_VAL", 5000
+,SEQUENCE, 50, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_FRQ_NO_TS#
+,SEQUENCE, 60, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.1f"
+,SEQUENCE, 70, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_FRQ_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.1f"
+,SEQUENCE, 90, Jump, #CHECK_COUNT#
+,SEQUENCE, #QUERY_POW#, LxiVxi11_Query, "SOUR:POW:LEV?", "RAW_VAL", 5000
+,SEQUENCE, 110, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_POW_NO_TS#
+,SEQUENCE, 120, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.2f"
+,SEQUENCE, 130, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_POW_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.2f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "VXI_SMB100B_READ_FREQ", "LOOP_CNT", "1"
+,SEQUENCE, 160, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 170, Wait, $INTERVAL$
+,SEQUENCE, 180, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 200, Exit
+
+COMMAND, "VXI_SMB100B_SET_RF"
+,PARAM, "FREQ", Text, "周波数(Hz)", "1.0E9"
+,PARAM, "POW", Text, "出力レベル(dBm)", "-10.0"
+,PARAM, "OUTP", List, "RF出力", "OFF", "ON"
+,SEQUENCE, 10, LxiVxi11_Send, "SOUR:FREQ:CW $FREQ$;SOUR:POW:LEV $POW$;OUTP:STAT $OUTP$"
+,SEQUENCE, 20, Exit
+
+COMMAND, "VXI_SMB100B_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiVxi11_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit

@@ -1,0 +1,64 @@
+; ==============================================================================
+; Term Macro Script (LxiVxi11)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Keysight E5810B LAN/GPIB ゲートウェイ経由 3458A 8.5桁 DMM
+; 準拠マニュアル: 3458A Multimeter User's Guide (https://www.keysight.com/)
+; ==============================================================================
+TITLE, "LxiVxi11 - E5810B + 3458A 8.5桁 DMM"
+
+COMMAND, "VXI_3458A_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "SUBADDR", List, "接続サブアドレス", "GPIBアドレス22", "GPIBアドレス1", "直接LAN接続"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "PRESET NORM;OFORMAT ASCII;END ALWAYS;TRIG HOLD", "RESET;OFORMAT ASCII;END ALWAYS;TRIG HOLD"
+,SEQUENCE, 10, Judge, EQU, "$SUBADDR$", "GPIBアドレス1", #CHK_LAN#
+,SEQUENCE, 20, LxiVxi11_Open, "$IP$", "gpib0,1", 5000, "$ALIAS$"
+,SEQUENCE, 30, Jump, #SEND_INIT#
+,SEQUENCE, #CHK_LAN#, Judge, EQU, "$SUBADDR$", "直接LAN接続", #OPEN_GPIB22#
+,SEQUENCE, 50, LxiVxi11_Open, "$IP$", "inst0", 5000, "$ALIAS$"
+,SEQUENCE, 60, Jump, #SEND_INIT#
+,SEQUENCE, #OPEN_GPIB22#, LxiVxi11_Open, "$IP$", "gpib0,22", 5000, "$ALIAS$"
+,SEQUENCE, #SEND_INIT#, LxiVxi11_Send, "$INIT_CMD$"
+,SEQUENCE, 90, Exit
+
+COMMAND, "VXI_3458A_MEAS_DCV", "RESULT_DATA"
+,PARAM, "MEAS_FUNC", List, "測定機能", "DCV", "ACV", "OHM", "OHMF", "DCI"
+,PARAM, "RANGE", List, "測定レンジ", "AUTO", "0.1", "1", "10", "100", "1000"
+,PARAM, "NPLC", List, "積分時間NPLC", "1", "0.1", "10", "100"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, LxiVxi11_Send, "$MEAS_FUNC$ $RANGE$;NPLC $NPLC$"
+,SEQUENCE, 30, Param_Set, "VXI_3458A_MEAS_DCV", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, LxiVxi11_Send, "TRIG SGL"
+,SEQUENCE, 50, LxiVxi11_Receive, "RAW_VAL", 5000
+,SEQUENCE, 60, Judge, GE, $NPLC$, 10, #PARSE_STD#
+,SEQUENCE, 70, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_HI_NO_TS#
+,SEQUENCE, 80, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_HI_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, 110, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_STD#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_STD_NO_TS#
+,SEQUENCE, 130, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 140, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_STD_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "VXI_3458A_MEAS_DCV", "LOOP_CNT", "1"
+,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 180, Wait, $INTERVAL$
+,SEQUENCE, 190, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 210, Exit
+
+COMMAND, "VXI_3458A_READ_STB", "STB_VAL"
+,PARAM, "STB_VAL", Range, "ステータスバイト値", ""
+,SEQUENCE, 10, LxiVxi11_ReadStb, "STB_VAL"
+,SEQUENCE, 20, Exit
+
+COMMAND, "VXI_3458A_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiVxi11_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit

@@ -1,0 +1,85 @@
+﻿ターミナルコマンド実行 を禁止した状態で、以下を実行してください
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://www.keysight.com/find/E5810B (Keysight E5810B User's Guide & 3458A User's Guide) を元に、
+
+Keysight Technologies E5810B LAN/GPIB GW + 3458A (非SCPI) 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_E5810B_3458A_prompt.md として作成してください
+
+続いて その Keysight_E5810B_3458A_prompt.md から LxiVxi11 マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_E5810B_3458A.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Keysight_E5810B_3458A.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_E5810B_3458A.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://www.keysight.com/find/34461A (Keysight Truevolt Series DMM Operating and Service Guide) を元に、
+
+Keysight Technologies Truevolt 34461A (VXI-11 / 帯域外STB・Lock) 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_34461A_prompt.md として作成してください
+
+続いて その Keysight_34461A_prompt.md から LxiVxi11 マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_34461A.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Keysight_34461A.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_34461A.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://www.tek.com/en/products/oscilloscopes/4-series-mso (4/5/6 Series MSO Programmer Manual) を元に、
+
+Tektronix 4 Series MSO ミックスドシグナルオシロスコープ 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Tek_MSO4_prompt.md として作成してください
+
+続いて その Tek_MSO4_prompt.md から LxiVxi11 マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Tek_MSO4.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Tek_MSO4.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Tek_MSO4.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://www.rohde-schwarz.com/ (R&S SMB100B User Manual) を元に、
+
+Rohde & Schwarz R&S SMB100B RF シグナルジェネレータ 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\RS_SMB100B_prompt.md として作成してください
+
+続いて その RS_SMB100B_prompt.md から LxiVxi11 マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\RS_SMB100B.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 RS_SMB100B.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\RS_SMB100B.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://tmi.yokogawa.com/ (DLM3000 通信インタフェース ユーザーズマニュアル) を元に、
+
+横河計測 (YOKOGAWA) DLM3000 ミックスドシグナルオシロスコープ 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Yoko_DLM3000_prompt.md として作成してください
+
+続いて その Yoko_DLM3000_prompt.md から LxiVxi11 マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Yoko_DLM3000.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Yoko_DLM3000.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Yoko_DLM3000.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）

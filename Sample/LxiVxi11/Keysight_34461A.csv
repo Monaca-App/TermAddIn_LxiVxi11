@@ -1,0 +1,56 @@
+; ==============================================================================
+; Term Macro Script (LxiVxi11)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Keysight 34461A Truevolt デジタルマルチメータ
+; 準拠マニュアル: Truevolt Series DMM Operating and Service Guide (https://www.keysight.com/)
+; ==============================================================================
+TITLE, "LxiVxi11 - 34461A Truevolt デジタルマルチメータ"
+
+COMMAND, "VXI_34461A_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "SUBADDR", List, "サブアドレス", "inst0", "inst1"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:TRIG:SOUR IMM", "*RST;*CLS;:TRIG:SOUR IMM"
+,SEQUENCE, 10, LxiVxi11_Open, "$IP$", "$SUBADDR$", 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiVxi11_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+COMMAND, "VXI_34461A_MEAS_DCV", "RESULT_DATA"
+,PARAM, "RANGE", List, "測定レンジ", "AUTO", "0.1", "1", "10", "100", "1000"
+,PARAM, "NPLC", List, "積分時間NPLC", "1", "0.2", "10", "100"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, LxiVxi11_Send, ":CONF:VOLT:DC $RANGE$;:VOLT:DC:NPLC $NPLC$"
+,SEQUENCE, 30, Param_Set, "VXI_34461A_MEAS_DCV", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, LxiVxi11_Query, ":READ?", "RAW_VAL", 5000
+,SEQUENCE, 50, Judge, GE, $NPLC$, 10, #PARSE_STD#
+,SEQUENCE, 60, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_HI_NO_TS#
+,SEQUENCE, 70, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 80, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_HI_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_STD#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_STD_NO_TS#
+,SEQUENCE, 120, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 130, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_STD_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "VXI_34461A_MEAS_DCV", "LOOP_CNT", "1"
+,SEQUENCE, 160, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 170, Wait, $INTERVAL$
+,SEQUENCE, 180, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 200, Exit
+
+COMMAND, "VXI_34461A_LOCK_CTRL"
+,PARAM, "MODE", List, "排他ロック操作", "LOCK", "UNLOCK"
+,SEQUENCE, 10, LxiVxi11_Lock, "$MODE$", 5000
+,SEQUENCE, 20, Exit
+
+COMMAND, "VXI_34461A_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiVxi11_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit

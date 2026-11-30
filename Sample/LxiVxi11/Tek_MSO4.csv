@@ -1,0 +1,50 @@
+; ==============================================================================
+; Term Macro Script (LxiVxi11)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Tektronix 4 Series MSO ミックスドシグナルオシロスコープ
+; 準拠マニュアル: 4 Series MSO Programmer Manual (https://www.tek.com/)
+; ==============================================================================
+TITLE, "LxiVxi11 - 4 Series MSO ミックスドシグナルオシロスコープ"
+
+COMMAND, "VXI_MSO4_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "SUBADDR", List, "サブアドレス", "inst0", "inst1"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;HEADER OFF", "*RST;*CLS;HEADER OFF"
+,SEQUENCE, 10, LxiVxi11_Open, "$IP$", "$SUBADDR$", 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiVxi11_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+COMMAND, "VXI_MSO4_MEAS_PK2PK", "RESULT_DATA"
+,PARAM, "MEAS_ITEM", List, "測定項目", "PK2PK", "FREQUENCY", "MEAN", "RMS"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, LxiVxi11_Send, "MEASUREMENT:ADDMEAS $MEAS_ITEM$"
+,SEQUENCE, 30, Param_Set, "VXI_MSO4_MEAS_PK2PK", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, LxiVxi11_Query, "MEASUREMENT:MEAS1:RESULTS:CURRENTACQ:MEAN?", "RAW_VAL", 5000
+,SEQUENCE, 50, Judge, EQU, "$MEAS_ITEM$", "FREQUENCY", #PARSE_VOLT#
+,SEQUENCE, 60, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_FRQ_NO_TS#
+,SEQUENCE, 70, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.2f"
+,SEQUENCE, 80, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_FRQ_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.2f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_VOLT#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_VOLT_NO_TS#
+,SEQUENCE, 120, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 130, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_VOLT_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "VXI_MSO4_MEAS_PK2PK", "LOOP_CNT", "1"
+,SEQUENCE, 160, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 170, Wait, $INTERVAL$
+,SEQUENCE, 180, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 200, Exit
+
+COMMAND, "VXI_MSO4_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiVxi11_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit
