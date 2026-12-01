@@ -1,7 +1,7 @@
 ﻿# LxiVxi11（LAN［LXI］VXI-11 / ONC RPC 通信）アドイン取扱説明書
 
-👉 [← TermAddIn_LxiVxi11 製品トップに戻る](../README.md)  
-👉 [← プロパティ設定画面取扱説明書（共通）](../プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](../マクロスクリプト取扱説明書.Md)
+👉 [← TermAddIn_LxiVxi11 製品トップに戻る](../../README.md)  
+👉 [← プロパティ設定画面取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/マクロスクリプト取扱説明書.Md)
 
 ---
 
@@ -63,7 +63,7 @@ VXI-11 は最初に Portmapper（TCP `111`）へ接続用ポート番号を照�
 ③ 送受信・帯域外: device_write / device_read (END=0x04終端) / device_readstb / device_clear / device_lock
 ```
 
-* **事例①：社内ネットワーク越しに接続できない** ➔ VXI-11 は `111` 番に加えて計測器が動的に割り当てるポートも使うため、ファイアウォールで遮断されることがあります。その場合は固定単一ポートの [LxiHiSlip](../LxiHiSlip/LxiHiSlip取扱説明書.Md)（`4880`）または [LxiRaw](../LxiRaw/LxiRaw取扱説明書.Md)（`5025`）が有利です。
+* **事例①：社内ネットワーク越しに接続できない** ➔ VXI-11 は `111` 番に加えて計測器が動的に割り当てるポートも使うため、ファイアウォールで遮断されることがあります。その場合は固定単一ポートの [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip/blob/main/Manual/LxiHiSlip/LxiHiSlip取扱説明書.Md)（`4880`）または [LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw/blob/main/Manual/LxiRaw/LxiRaw取扱説明書.Md)（`5025`）が有利です。
 * **事例②：LAN / GPIB ゲートウェイ越しに通信できない** ➔ サブアドレスが `inst0` のままになっているケースが大半です。`"gpib0,22"`（インターフェース名＋カンマ＋GPIB アドレス）を二重引用符で囲んで指定してください。
 * **事例③：ロック取得（`LxiVxi11_Lock`）がタイムアウトする** ➔ 別の PC や別ソフトがロックを握ったまま解放していません。他セッションを閉じるか、機器側でロック解除してください。
 
