@@ -38,14 +38,14 @@ COMMAND, "VXI_3458A_MEAS_DCV", "RESULT_DATA"
 ,SEQUENCE, 50, LxiVxi11_Receive, "RAW_VAL", 5000
 ,SEQUENCE, 60, Judge, GE, $NPLC$, 10, #PARSE_STD#
 ,SEQUENCE, 70, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_HI_NO_TS#
-,SEQUENCE, 80, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 80, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 90, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_HI_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_HI_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ,SEQUENCE, 110, Jump, #CHECK_COUNT#
 ,SEQUENCE, #PARSE_STD#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_STD_NO_TS#
-,SEQUENCE, 130, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 130, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.6f"
 ,SEQUENCE, 140, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_STD_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #PARSE_STD_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.6f"
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "VXI_3458A_MEAS_DCV", "LOOP_CNT", "1"
 ,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
 ,SEQUENCE, 180, Wait, $INTERVAL$

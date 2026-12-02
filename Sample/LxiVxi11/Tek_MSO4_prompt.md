@@ -11,7 +11,7 @@
 
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`
-   * `Manual/Apr/TermAddIn/LxiVxi11/LxiVxi11取扱説明書.Md`（および配下の各コマンドリファレンス）
+   * `Manual/Apr/TermAddIn/LXI/LxiVxi11/LxiVxi11取扱説明書.Md`（および配下の各コマンドリファレンス）
    * `Manual/Apr/TermEmulator/TermEmulator操作説明書.Md`（TermEmulator 仮想スレーブ設定・.temu.xml プロファイル仕様）
 2. **対象機器マニュアル（LXI / SCPI 仕様）**
    * 4/5/6 Series MSO Programmer Manual
@@ -42,7 +42,7 @@
 
 ## 🖥️ 4. TermEmulator 対向シミュレータ（Tek_MSO4.temu.xml）作成仕様
 
-実機なしで Tek_MSO4.csv の全コマンドを E2E 検証できるよう、`Manual/Apr/TermEmulator/TermEmulator操作説明書.Md` および `Manual/Apr/TermAddIn/LxiVxi11/LxiVxi11取扱説明書.Md`（TermEmulator 仮想スレーブ設定）に準拠した対向プロファイル **Tek_MSO4.temu.xml** （TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF）を併せて作成してください。
+実機なしで Tek_MSO4.csv の全コマンドを E2E 検証できるよう、`Manual/Apr/TermEmulator/TermEmulator操作説明書.Md` および `Manual/Apr/TermAddIn/LXI/LxiVxi11/LxiVxi11取扱説明書.Md`（TermEmulator 仮想スレーブ設定）に準拠した対向プロファイル **Tek_MSO4.temu.xml** （TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF）を併せて作成してください。
 
 * **共通必須構成**:
   1. <Channel>（対象プロトコルキー、待受アドレス 127.0.0.1、対象ポート／マルチキャスト設定、Enabled="true"）

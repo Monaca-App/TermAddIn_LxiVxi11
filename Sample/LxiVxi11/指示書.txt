@@ -1,7 +1,7 @@
 ﻿ターミナルコマンド実行 を禁止した状態で、以下を実行してください
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.keysight.com/find/E5810B (Keysight E5810B User's Guide & 3458A User's Guide) を元に、
 
 Keysight Technologies E5810B LAN/GPIB GW + 3458A (非SCPI) 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
@@ -18,7 +18,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_E5810B_3458A.temu.xml
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.keysight.com/find/34461A (Keysight Truevolt Series DMM Operating and Service Guide) を元に、
 
 Keysight Technologies Truevolt 34461A (VXI-11 / 帯域外STB・Lock) 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
@@ -35,7 +35,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Keysight_34461A.temu.xml (Term
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.tek.com/en/products/oscilloscopes/4-series-mso (4/5/6 Series MSO Programmer Manual) を元に、
 
 Tektronix 4 Series MSO ミックスドシグナルオシロスコープ 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
@@ -52,7 +52,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\Tek_MSO4.temu.xml (TermEmulato
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.rohde-schwarz.com/ (R&S SMB100B User Manual) を元に、
 
 Rohde & Schwarz R&S SMB100B RF シグナルジェネレータ 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を
@@ -69,7 +69,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiVxi11\Sample\RS_SMB100B.temu.xml (TermEmula
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiVxi11\LxiVxi11取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://tmi.yokogawa.com/ (DLM3000 通信インタフェース ユーザーズマニュアル) を元に、
 
 横河計測 (YOKOGAWA) DLM3000 ミックスドシグナルオシロスコープ 用の LxiVxi11 マクロスクリプト自動生成 AI指示書を

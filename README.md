@@ -22,7 +22,7 @@ LXI Core 規格の必須プロトコルである **VXI-11** を Pure C#（`.NET 
 また、サブアドレス指定（例: `gpib0,22`）により、 **LAN / GPIB ゲートウェイ（Keysight E5810A/B 等）経由でのレガシー GPIB 計測器（非 SCPI 機器含む）制御** にも対応します。
 
 > [!NOTE]
-> **提供ステータスおよび利用前提（実装済み・リリース版）**  
+> **利用前提およびライセンス体系**  
 > 本エクステンションは [TermAddIn 本体](https://github.com/Monaca-App/TermAddIn) 上で動作する選択購入型の独立エクステンションとして提供しています。  
 > ライセンスは **`TermAddIn_LxiVxi11` 個別ライセンス（一括 ¥49,000 / 月額 ¥4,400 / 週額 ¥1,500・税別）** です（ライセンス未配置時は 10 分間の期間限定試用モードで動作します）。
 
@@ -54,6 +54,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI VXI-11 (ONC RPC 
 * **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[LxiVxi11 アドイン取扱説明書](./Manual/LxiVxi11/LxiVxi11取扱説明書.Md)** を参照してください。
 
 ---
+
 ## 🔌 提供コマンド一覧（`LxiVxi11_*`）
 
 | コマンド名 | 主な役割・用途 |
@@ -61,7 +62,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI VXI-11 (ONC RPC 
 | **`LxiVxi11_Open`** | ライセンス検証後、Portmapper 解決・`create_link` で指定 IP・サブアドレス（例: `inst0`, `gpib0,22`）へ接続 |
 | **`LxiVxi11_Close`** | `destroy_link` を送信し、VXI-11 セッションを正常切断・解放 |
 | **`LxiVxi11_Mode`** | 送信終端記号・通信タイムアウト時間等を動的変更 |
-| **`LxiVxi11_Send`** | `device_write` によるコマンド文字列の非同期送信（変数展開対応） |
+| **`LxiVxi11_Send`** | `device_write` によるコマンド文字列の送信（変数展開対応） |
 | **`LxiVxi11_Receive`** | `device_read` による単独受信（結果セルおよび共通受信ワークバッファへ格納） |
 | **`LxiVxi11_Query`** | 送信＋受信を一括実行し、結果セル・共通ワークバッファ・指定変数へ格納 |
 | **`LxiVxi11_ReadBlock`** | IEEE 488.2 バイナリブロック（波形・画面データ等）を受信・ファイル保存 |
@@ -74,7 +75,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI VXI-11 (ONC RPC 
 
 ## 📦 同梱サンプル資材（`Sample/LxiVxi11/`）
 
-実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・ActiveX ボタン付き Excel ブック・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 5 機種分、および生成手順をまとめた指示書を **`Sample/LxiVxi11/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\LxiVxi11\` へ配置されます）。
+実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・ActiveX ボタン付き Excel ブック・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 5 機種分、および生成手順をまとめた指示書を **`Sample/LxiVxi11/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\LXI\LxiVxi11\` へ配置されます）。
 
 | 対象機種 | サンプルマクロ（CSV） | Excel サンプルブック | TermEmulator プロファイル | AI 自動生成プロンプト |
 | :--- | :--- | :--- | :--- | :--- |
