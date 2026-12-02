@@ -45,12 +45,12 @@ LXI Core 規格の必須プロトコルである **VXI-11** を Pure C#（`.NET 
 
 ## 🖥️ GUI 画面の構成と操作方法
 
-TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「LXI VXI-11」タブ** が表示されます。
+TermAddIn メイン画面の **[通信モード(M)]** で **LXI VXI-11 (ONC RPC / 111)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「LXI VXI-11」タブ** が表示されます。
 
 ![TermAddIn_LxiVxi11 通信設定画面](./Manual/LxiVxi11/images/term_properties_lxivxi11.svg)
 
-* **VXI-11（ONC RPC）接続設定**: 計測器の IP アドレス（IPv4 / IPv6 対応）、ポートマッパー（既定 `111`）、デバイス名（例: `inst0`）、および排他ロック・タイムアウトを設定します。
-* **GPIB 互換操作**: `ReadStb`・`Trigger`・`Clear` 等の IEEE-488.2 相当操作の既定条件を画面から一括設定できます。
+* **VXI-11（ONC RPC）接続設定**: 計測器のホスト／IP アドレス（IPv4 / IPv6 対応）、ポート番号（既定 `111`）、IP 優先モード、サブアドレス（既定 `inst0`）、およびタイムアウト（既定 `5000` ms）を設定します。
+* **GPIB 互換操作**: 接続後は `LxiVxi11_ReadStb`・`LxiVxi11_Trigger`・`LxiVxi11_Clear`・`LxiVxi11_Lock` の各コマンドで IEEE-488.2 相当の帯域外制御を実行できます。
 * **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[LxiVxi11 アドイン取扱説明書](./Manual/LxiVxi11/LxiVxi11取扱説明書.Md)** を参照してください。
 
 ---
