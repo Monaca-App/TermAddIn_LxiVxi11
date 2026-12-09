@@ -10,6 +10,8 @@
       <ProtocolOption Key="DualStackIpv6" Value="true" />
       <ProtocolOption Key="IdnResponse" Value="HP3458A" />
       <ProtocolOption Key="SubAddress" Value="gpib0,22" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8080" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="ID Query" Priority="10" PatternType="ContainsAscii" MatchPattern="ID?" CaseSensitive="false" ReplyPayload="HP3458A" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />

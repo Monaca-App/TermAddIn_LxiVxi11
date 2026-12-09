@@ -10,6 +10,8 @@
       <ProtocolOption Key="DualStackIpv6" Value="true" />
       <ProtocolOption Key="IdnResponse" Value="TEKTRONIX,MSO44,C010001,CF:91.1CT FV:1.44.3" />
       <ProtocolOption Key="SubAddress" Value="inst0" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8080" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="TEKTRONIX,MSO44,C010001,CF:91.1CT FV:1.44.3" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
