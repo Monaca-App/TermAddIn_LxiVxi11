@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiVxi11)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Rohde & Schwarz SMB100B RF 信号発生器
 ; 準拠マニュアル: SMB100B User Manual (https://www.rohde-schwarz.com/)
 ; ==============================================================================
@@ -11,6 +11,7 @@ COMMAND, "VXI_SMB100B_INIT"
 ,PARAM, "SUBADDR", List, "サブアドレス", "inst0", "inst1"
 ,PARAM, "ALIAS", List, "セッションエイリアス", "default"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;OUTP:STAT OFF", "*RST;*CLS;OUTP:STAT OFF"
+
 ,SEQUENCE, 10, LxiVxi11_Open, "$IP$", "$SUBADDR$", 5000, "$ALIAS$"
 ,SEQUENCE, 20, LxiVxi11_Send, "$INIT_CMD$"
 ,SEQUENCE, 30, Exit
@@ -23,6 +24,7 @@ COMMAND, "VXI_SMB100B_READ_FREQ", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Param_Set, "VXI_SMB100B_READ_FREQ", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Judge, EQU, "$QUERY_ITEM$", "FREQ", #QUERY_POW#
@@ -48,10 +50,12 @@ COMMAND, "VXI_SMB100B_SET_RF"
 ,PARAM, "FREQ", Text, "周波数(Hz)", "1.0E9"
 ,PARAM, "POW", Text, "出力レベル(dBm)", "-10.0"
 ,PARAM, "OUTP", List, "RF出力", "OFF", "ON"
+
 ,SEQUENCE, 10, LxiVxi11_Send, "SOUR:FREQ:CW $FREQ$;SOUR:POW:LEV $POW$;OUTP:STAT $OUTP$"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "VXI_SMB100B_CLOSE"
 ,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+
 ,SEQUENCE, 10, LxiVxi11_Close, "$ALIAS$"
 ,SEQUENCE, 20, Exit

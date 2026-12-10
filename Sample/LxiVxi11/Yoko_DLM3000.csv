@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiVxi11)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: 横河計測 (YOKOGAWA) DLM3000 ミックスドシグナルオシロスコープ
 ; 準拠マニュアル: DLM3000 Communication Interface User's Manual (https://tmi.yokogawa.com/)
 ; ==============================================================================
@@ -11,6 +11,7 @@ COMMAND, "VXI_DLM3000_INIT"
 ,PARAM, "SUBADDR", List, "サブアドレス", "inst0", "inst1"
 ,PARAM, "ALIAS", List, "セッションエイリアス", "default"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:COMM:HEAD OFF", "*RST;*CLS;:COMM:HEAD OFF"
+
 ,SEQUENCE, 10, LxiVxi11_Open, "$IP$", "$SUBADDR$", 5000, "$ALIAS$"
 ,SEQUENCE, 20, LxiVxi11_Send, "$INIT_CMD$"
 ,SEQUENCE, 30, Exit
@@ -24,6 +25,7 @@ COMMAND, "VXI_DLM3000_MEAS_VPP", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, LxiVxi11_Send, ":MEAS:$CHANNEL$:$MEAS_ITEM$:STAT ON"
 ,SEQUENCE, 30, Param_Set, "VXI_DLM3000_MEAS_VPP", "0", "LOOP_CNT"
@@ -47,5 +49,6 @@ COMMAND, "VXI_DLM3000_MEAS_VPP", "RESULT_DATA"
 
 COMMAND, "VXI_DLM3000_CLOSE"
 ,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+
 ,SEQUENCE, 10, LxiVxi11_Close, "$ALIAS$"
 ,SEQUENCE, 20, Exit

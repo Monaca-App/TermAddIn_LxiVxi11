@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiVxi11)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Keysight E5810B LAN/GPIB ゲートウェイ経由 3458A 8.5桁 DMM
 ; 準拠マニュアル: 3458A Multimeter User's Guide (https://www.keysight.com/)
 ; ==============================================================================
@@ -11,6 +11,7 @@ COMMAND, "VXI_3458A_INIT"
 ,PARAM, "SUBADDR", List, "接続サブアドレス", "GPIBアドレス22", "GPIBアドレス1", "直接LAN接続"
 ,PARAM, "ALIAS", List, "セッションエイリアス", "default"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "PRESET NORM;OFORMAT ASCII;END ALWAYS;TRIG HOLD", "RESET;OFORMAT ASCII;END ALWAYS;TRIG HOLD"
+
 ,SEQUENCE, 10, Judge, EQU, "$SUBADDR$", "GPIBアドレス1", #CHK_LAN#
 ,SEQUENCE, 20, LxiVxi11_Open, "$IP$", "gpib0,1", 5000, "$ALIAS$"
 ,SEQUENCE, 30, Jump, #SEND_INIT#
@@ -31,6 +32,7 @@ COMMAND, "VXI_3458A_MEAS_DCV", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, LxiVxi11_Send, "$MEAS_FUNC$ $RANGE$;NPLC $NPLC$"
 ,SEQUENCE, 30, Param_Set, "VXI_3458A_MEAS_DCV", "0", "LOOP_CNT"
@@ -55,10 +57,12 @@ COMMAND, "VXI_3458A_MEAS_DCV", "RESULT_DATA"
 
 COMMAND, "VXI_3458A_READ_STB", "STB_VAL"
 ,PARAM, "STB_VAL", Range, "ステータスバイト値", ""
+
 ,SEQUENCE, 10, LxiVxi11_ReadStb, "STB_VAL"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "VXI_3458A_CLOSE"
 ,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+
 ,SEQUENCE, 10, LxiVxi11_Close, "$ALIAS$"
 ,SEQUENCE, 20, Exit
