@@ -39,7 +39,7 @@ LXI Core 規格の必須プロトコルである **VXI-11** を Pure C#（`.NET 
 4. **IPv4 / IPv6 デュアルスタック ＆ 共通基盤 `TermAnalysis.Lxi.Core` 標準同梱**
    * 共通基盤 `TermAnalysis.Lxi.Core`（無償同梱）により、IEEE 488.2 バイナリブロック解析、IPv4 / IPv6 統一プロパティ UI、およびセッション管理機能を標準利用できます。
 5. **生成 AI プロンプト ＆ `TermEmulator` 仮想スレーブ連携**
-   * 計測器仕様書 PDF からのコマンド定義 CSV 自動生成 **生成 AI プロンプト（`*_prompt.md`）** に加え、 **サンプル CSV（`*.csv`）・ActiveX ボタン付き Excel サンプルブック（`*.xlsx`）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 5 機種）** を標準同梱しています。 **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiVxi11` 仮想スレーブ（`TermAddIn_LxiVxi11.License` 相互共用）により、実機なしで基本 SCPI 応答を検証できます。
+   * 計測器仕様書 PDF からのコマンド定義 CSV 自動生成 **生成 AI プロンプト（`*_prompt.md`）** に加え、 **サンプル CSV（`*.csv`）・実行ボタン付き Excel サンプルブック（`*.xlsx`・ActiveX 非依存）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 5 機種）** を標準同梱しています。 **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiVxi11` 仮想スレーブ（`TermAddIn_LxiVxi11.License` 相互共用）により、実機なしで基本 SCPI 応答を検証できます。
 
 ---
 
@@ -75,7 +75,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI VXI-11 (ONC RPC 
 
 ## 📦 同梱サンプル資材（`Sample/LxiVxi11/`）
 
-実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・ActiveX ボタン付き Excel ブック・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 5 機種分、および生成手順をまとめた指示書を **`Sample/LxiVxi11/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\LXI\LxiVxi11\` へ配置されます）。
+実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・実行ボタン付き Excel ブック（ActiveX 非依存）・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 5 機種分、および生成手順をまとめた指示書を **`Sample/LxiVxi11/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\LXI\LxiVxi11\` へ配置されます）。
 
 | 対象機種 | サンプルマクロ（CSV） | Excel サンプルブック | TermEmulator プロファイル | AI 自動生成プロンプト |
 | :--- | :--- | :--- | :--- | :--- |
